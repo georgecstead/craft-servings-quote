@@ -20,7 +20,10 @@ class ServingsQuoteVariable
      * Server-side quote calculation, same maths as the frontend widget.
      *
      * {{ craft.servingsQuote.calculate({serviceId: 'buffet', guests: 50,
-     *    extraIds: ['drinks'], eventDate: '2026-12-31'}) }}
+     *    extraIds: ['drinks'], eventDate: '2026-12-31',
+     *    vegetarianPercent: 20, veganPercent: 5, travelMiles: 12}) }}
+     * Result includes referenceCode, validUntil, tierMinGuests, travelFee
+     * and per-diet headcounts alongside the totals.
      */
     public function calculate(array $input): array
     {
