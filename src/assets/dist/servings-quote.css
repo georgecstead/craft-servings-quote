@@ -9,6 +9,7 @@
 .sq-lines { list-style: none; padding: 0; margin: 1rem 0; }
 .sq-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
 .sq-lines .sq-total { border-top: 1px solid currentColor; font-size: 1.1em; }
+.sq-reference { margin: 0 0 1rem; opacity: .75; }
 .sq-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 .sq-actions a { padding: .6rem 1rem; border: 1px solid currentColor; border-radius: .375rem; text-decoration: none; }
 .sq-actions a.sq-disabled { opacity: .45; pointer-events: none; }
