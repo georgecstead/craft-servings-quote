@@ -7,7 +7,7 @@
         <label for="sq-service">Service</label>
         <select id="sq-service" name="service">
             {% for service in config.services %}
-                <option value="{{ service.id }}">{{ service.name }} — {{ config.currencySymbol }}{{ service.pricePerGuest }} per guest</option>
+                <option value="{{ service.id }}">{{ service.name }} — {{ service.tiers is defined ? 'tiered pricing per guest' : config.currencySymbol ~ service.pricePerGuest ~ ' per guest' }}</option>
             {% endfor %}
         </select>
 
@@ -16,6 +16,20 @@
 
         <label for="sq-veg">Vegetarian guests (%)</label>
         <input id="sq-veg" name="vegetarianPercent" type="number" min="0" max="100" step="5" value="20" inputmode="numeric">
+
+        <label for="sq-vegan">Vegan guests (%)</label>
+        <input id="sq-vegan" name="veganPercent" type="number" min="0" max="100" step="5" value="0" inputmode="numeric">
+
+        <label for="sq-gluten-free">Gluten-free guests (%)</label>
+        <input id="sq-gluten-free" name="glutenFreePercent" type="number" min="0" max="100" step="5" value="0" inputmode="numeric">
+
+        <label for="sq-halal">Halal guests (%)</label>
+        <input id="sq-halal" name="halalPercent" type="number" min="0" max="100" step="5" value="0" inputmode="numeric">
+
+        {% if config.perMile %}
+            <label for="sq-travel">Travel distance (miles from us)</label>
+            <input id="sq-travel" name="travelMiles" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 12">
+        {% endif %}
 
         <label for="sq-date">Event date</label>
         <input id="sq-date" name="eventDate" type="date">

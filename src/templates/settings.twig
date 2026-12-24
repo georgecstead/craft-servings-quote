@@ -67,9 +67,45 @@
     errors: settings.getErrors('taxPercent'),
 }) }}
 
+{{ forms.textField({
+    label: 'Travel: free miles',
+    instructions: 'Distance included before the per-mile travel fee applies.',
+    name: 'freeMiles',
+    value: settings.freeMiles,
+    size: 5,
+    errors: settings.getErrors('freeMiles'),
+}) }}
+
+{{ forms.textField({
+    label: 'Travel: price per mile',
+    instructions: '0 = no travel fee (the distance field is hidden). Visitors enter their distance in miles; no address lookup is made.',
+    name: 'perMile',
+    value: settings.perMile,
+    size: 5,
+    errors: settings.getErrors('perMile'),
+}) }}
+
+{{ forms.textField({
+    label: 'Travel: maximum miles',
+    instructions: '0 = no cap. Beyond this distance visitors are asked to contact you instead of seeing an automatic quote.',
+    name: 'maxMiles',
+    value: settings.maxMiles,
+    size: 5,
+    errors: settings.getErrors('maxMiles'),
+}) }}
+
+{{ forms.textField({
+    label: 'Quote validity (days)',
+    instructions: 'Estimates show "valid until" this many days from the quote date. 0 = hide.',
+    name: 'quoteValidityDays',
+    value: settings.quoteValidityDays,
+    size: 5,
+    errors: settings.getErrors('quoteValidityDays'),
+}) }}
+
 {{ forms.textareaField({
     label: 'Services (JSON)',
-    instructions: 'List of {"id", "name", "pricePerGuest", "minGuests"}.',
+    instructions: 'List of {"id", "name", "pricePerGuest", "minGuests"}. Optional tiered pricing per service: "tiers": [{"minGuests": 20, "pricePerGuest": 18}, {"minGuests": 50, "pricePerGuest": 16}] — thresholds ascending, none below the service minimum.',
     name: 'servicesJson',
     value: settings.servicesJson,
     rows: 5,
