@@ -1,0 +1,95 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.textField({
+    label: 'Business name',
+    instructions: 'Shown in the estimate disclaimer.',
+    name: 'businessName',
+    value: settings.businessName,
+    errors: settings.getErrors('businessName'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency symbol',
+    name: 'currencySymbol',
+    value: settings.currencySymbol,
+    size: 5,
+    errors: settings.getErrors('currencySymbol'),
+}) }}
+
+{{ forms.textField({
+    label: 'WhatsApp number',
+    instructions: 'International format, digits only (e.g. 447700900123). Leave empty to hide the WhatsApp button.',
+    name: 'whatsappNumber',
+    value: settings.whatsappNumber,
+    errors: settings.getErrors('whatsappNumber'),
+}) }}
+
+{{ forms.textField({
+    label: 'Contact email',
+    instructions: 'Leave empty to hide the email button.',
+    name: 'contactEmail',
+    value: settings.contactEmail,
+    errors: settings.getErrors('contactEmail'),
+}) }}
+
+{{ forms.textField({
+    label: 'Lead time (days)',
+    instructions: 'Minimum notice before an event date can be quoted.',
+    name: 'leadTimeDays',
+    value: settings.leadTimeDays,
+    size: 5,
+    errors: settings.getErrors('leadTimeDays'),
+}) }}
+
+{{ forms.textField({
+    label: 'Maximum guests per event',
+    instructions: '0 = no cap.',
+    name: 'maxGuests',
+    value: settings.maxGuests,
+    size: 5,
+    errors: settings.getErrors('maxGuests'),
+}) }}
+
+{{ forms.textField({
+    label: 'Deposit (%)',
+    name: 'depositPercent',
+    value: settings.depositPercent,
+    size: 5,
+    errors: settings.getErrors('depositPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Tax (%)',
+    instructions: '0 = no tax line.',
+    name: 'taxPercent',
+    value: settings.taxPercent,
+    size: 5,
+    errors: settings.getErrors('taxPercent'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Services (JSON)',
+    instructions: 'List of {"id", "name", "pricePerGuest", "minGuests"}.',
+    name: 'servicesJson',
+    value: settings.servicesJson,
+    rows: 5,
+    errors: settings.getErrors('servicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Extras (JSON)',
+    instructions: 'List of {"id", "name", "price", "perGuest"}. Empty = no extras.',
+    name: 'extrasJson',
+    value: settings.extrasJson,
+    rows: 5,
+    errors: settings.getErrors('extrasJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Blackout dates',
+    instructions: 'One fully-booked date per line, YYYY-MM-DD.',
+    name: 'blackoutDates',
+    value: settings.blackoutDates,
+    rows: 4,
+    errors: settings.getErrors('blackoutDates'),
+}) }}

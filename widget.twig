@@ -1,0 +1,50 @@
+<section class="sq-widget" data-sq-root data-sq-today="{{ today }}"
+         data-sq-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+
+    <form novalidate>
+        <label for="sq-service">Service</label>
+        <select id="sq-service" name="service">
+            {% for service in config.services %}
+                <option value="{{ service.id }}">{{ service.name }} — {{ config.currencySymbol }}{{ service.pricePerGuest }} per guest</option>
+            {% endfor %}
+        </select>
+
+        <label for="sq-guests">Guests</label>
+        <input id="sq-guests" name="guests" type="number" min="1" step="1" value="50" inputmode="numeric">
+
+        <label for="sq-veg">Vegetarian guests (%)</label>
+        <input id="sq-veg" name="vegetarianPercent" type="number" min="0" max="100" step="5" value="20" inputmode="numeric">
+
+        <label for="sq-date">Event date</label>
+        <input id="sq-date" name="eventDate" type="date">
+
+        {% if config.extras %}
+            <fieldset>
+                <legend>Extras</legend>
+                {% for extra in config.extras %}
+                    <label>
+                        <input type="checkbox" name="extras" value="{{ extra.id }}">
+                        {{ extra.name }} — {{ config.currencySymbol }}{{ extra.price }}{{ extra.perGuest ? ' per guest' : '' }}
+                    </label>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+    </form>
+
+    <div class="sq-errors" aria-live="polite"></div>
+    <div class="sq-result" aria-live="polite"></div>
+
+    <div class="sq-actions">
+        {% if config.whatsappNumber %}
+            <a class="sq-whatsapp" href="#" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+        {% endif %}
+        {% if config.contactEmail %}
+            <a class="sq-email" href="#">Send enquiry by email</a>
+        {% endif %}
+        <a href="#" onclick="window.print(); return false;">Print estimate</a>
+    </div>
+
+    <p><small>Estimate only — availability and final price are confirmed by {{ config.businessName ?: 'the business' }} before booking.</small></p>
+</section>
