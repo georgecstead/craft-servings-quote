@@ -3,6 +3,7 @@
 namespace georgecstead\servingsquote\models;
 
 use craft\base\Model;
+use georgecstead\servingsquote\services\QuoteCalculator;
 
 /**
  * Servings Quote settings, edited in Settings → Plugins → Servings Quote.
@@ -21,8 +22,17 @@ class Settings extends Model
     public float $depositPercent = 30.0;
     public float $taxPercent = 0.0;
 
-    /** @var string JSON list of {id, name, pricePerGuest, minGuests} */
-    public string $servicesJson = '[{"id":"buffet","name":"Buffet service","pricePerGuest":18,"minGuests":20},{"id":"plated","name":"Plated dinner","pricePerGuest":32,"minGuests":10},{"id":"cake","name":"Celebration cake","pricePerGuest":6,"minGuests":8}]';
+    /** Travel fee: miles included free, price per extra mile (0 = off),
+     *  and the furthest distance quoted automatically (0 = no cap). */
+    public float $freeMiles = 0.0;
+    public float $perMile = 0.0;
+    public float $maxMiles = 0.0;
+
+    /** Days an estimate stays valid in the enquiry summary (0 = hide). */
+    public int $quoteValidityDays = 14;
+
+    /** @var string JSON list of {id, name, pricePerGuest, minGuests, tiers?} */
+    public string $servicesJson = '[{"id":"buffet","name":"Buffet service","pricePerGuest":18,"minGuests":20,"tiers":[{"minGuests":20,"pricePerGuest":18},{"minGuests":50,"pricePerGuest":16},{"minGuests":100,"pricePerGuest":14}]},{"id":"plated","name":"Plated dinner","pricePerGuest":32,"minGuests":10},{"id":"cake","name":"Celebration cake","pricePerGuest":6,"minGuests":8}]';
 
     /** @var string JSON list of {id, name, price, perGuest} */
     public string $extrasJson = '[{"id":"drinks","name":"Drinks package","price":5,"perGuest":true},{"id":"staff","name":"Serving staff","price":120,"perGuest":false},{"id":"delivery","name":"Delivery & setup","price":45,"perGuest":false}]';
@@ -34,8 +44,9 @@ class Settings extends Model
     {
         return [
             [['currencySymbol'], 'required'],
-            [['leadTimeDays', 'maxGuests'], 'integer', 'min' => 0],
+            [['leadTimeDays', 'maxGuests', 'quoteValidityDays'], 'integer', 'min' => 0],
             [['depositPercent', 'taxPercent'], 'number', 'min' => 0, 'max' => 100],
+            [['freeMiles', 'perMile', 'maxMiles'], 'number', 'min' => 0],
             [['contactEmail'], 'email', 'skipOnEmpty' => true],
             [['servicesJson'], 'validateServicesJson'],
             [['extrasJson'], 'validateExtrasJson'],
@@ -54,6 +65,11 @@ class Settings extends Model
             if (!is_array($service) || empty($service['id']) || empty($service['name'])
                 || !isset($service['pricePerGuest']) || !is_numeric($service['pricePerGuest'])) {
                 $this->addError($attribute, 'Service #' . ($i + 1) . ' needs id, name and numeric pricePerGuest.');
+                continue;
+            }
+            $tierError = QuoteCalculator::validateTiers($service);
+            if ($tierError !== null) {
+                $this->addError($attribute, $tierError);
             }
         }
     }
@@ -104,6 +120,10 @@ class Settings extends Model
             'maxGuests' => $this->maxGuests,
             'depositPercent' => $this->depositPercent,
             'taxPercent' => $this->taxPercent,
+            'freeMiles' => $this->freeMiles,
+            'perMile' => $this->perMile,
+            'maxMiles' => $this->maxMiles,
+            'quoteValidityDays' => $this->quoteValidityDays,
             'services' => json_decode($this->servicesJson, true) ?: [],
             'extras' => json_decode($this->extrasJson, true) ?: [],
             'blackoutDates' => $this->blackoutDateList(),
