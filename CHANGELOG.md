@@ -1,5 +1,12 @@
 # Release Notes for Servings Quote
 
+## 1.1.1 - 2026-12-26
+
+### Fixed
+- Widget now renders on the front end: registered the site template root
+  (Craft only auto-registers the CP template root for plugins). Found by
+  live-install testing on Craft CMS 5; settings page was unaffected.
+
 ## 1.1.0 - 2026-12-25
 
 ### Added
